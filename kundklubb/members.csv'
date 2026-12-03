@@ -1,0 +1,21 @@
+customer_id,name,city,visits_per_month,avg_basket,points_balance
+print()
+C001,Ingrid Wallin,Jönköping,14,185.50,1200
+C002,Mohammed Ali,Växjö,2,1340.00,860
+C003,Stina Bergman,Jönköping,1,210.00,15400
+C004,Erik Lund,Växjö,8,320.00,400
+C005,Fatima Hassan,Jönköping,7,800.00,300
+C006,Lars Nyberg,Kalmar,3,799.99,5000
+C007,Maria Ek,Kalmar,10,950.00,7000
+C008,Oskar Holm,Växjö,4,1200.00,9000
+C009,Sara Lind,Jönköping,7,799.99,4999
+C010,Johan Berg,Kalmar,0,0.00,0
+C011,Leila Karimi,Växjö,12,150.00,6200
+C012,Peter Sjö,Kalmar,5,450.00,2500
+C013,Anna Strand,Jönköping,2,90.50,5200
+C014,,Växjö,3,200.00,100
+,Karin Moberg,Kalmar,6,300.00,500
+C015,Nils Ahl,Växjö,-2,300.00,100
+C016,Eva Rask,Kalmar,4,250.00,-50
+C017,Tove Lilja,Jönköping,5,-120.00,300
+C018,Bengt Åberg,Växjö,6,abc,200
