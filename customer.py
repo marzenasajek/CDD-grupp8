@@ -24,7 +24,11 @@ member2 = ClubMember("C002", "Mohammed Ali", "Vaxjo", 2, 1340.00, 860)
 member3 = ClubMember("C003", "Stina Bergman", "Jonkoping", 1, 210.00, 15400)
 
 # Skriv ut medlemmarna
+print("daata gfdkflödkfölsköflsföldks")
+print("daata gfdkflödkfölsköflsföldks")
+print("daata gfdkflödkfölsköflsföldks")
 print(member1)
 print(member2)
 print(member3)
+print("daata gfdkflödkfölsköflsföldks")
 
