@@ -23,6 +23,7 @@ member3 = ClubMember("C003", "Stina Bergman", "Jonkoping", 1, 210.00, 15400)
 
 # Skriv ut medlemmarna
 print(member1)
+print(member1)
 print(member2)
 print(member3)
 
