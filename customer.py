@@ -13,8 +13,6 @@ class ClubMember:
     def __str__(self):
         return f"{self.customer_id}, {self.name}, {self.city}"
 
-    
-from customer import ClubMember
 
 # Skapa tre medlemmar
 member1 = ClubMember("C001", "Ingrid Wallin", "Jonkoping", 14, 185.50, 1200)
