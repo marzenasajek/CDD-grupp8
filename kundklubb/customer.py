@@ -9,8 +9,9 @@ class ClubMember:
 
     def __str__(self):
         return f"{self.customer_id} | {self.name} | {self.city}"
+
     @property
-    def email(self):
+    def customer_id(self):
         return self._customer_id
 
     @customer_id.setter
@@ -22,6 +23,7 @@ class ClubMember:
     @property
     def name(self):
         return self._name
+
     @name.setter
     def name(self, value):
         if not isinstance(value, str) or value.strip() == "":
