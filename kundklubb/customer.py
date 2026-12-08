@@ -20,7 +20,7 @@ def _to_float(field_name, value):
         return float(value)
     except ValueError as exc:
         raise InvalidMemberDataError(f"{field_name}: '{value}' är inte ett giltigt tal.") from exc
-
+#steg 2,3
 class ClubMember:
     def __init__(self, customer_id, name, city, visits_per_month, avg_basket, points_balance):
         self.customer_id = customer_id
