@@ -40,7 +40,7 @@ class ClubMember:
     @customer_id.setter
     def customer_id(self, value):
         if not isinstance(value, str) or value.strip() == "":
-            raise ValueError("customer ID kan inte vara tom")
+            raise InvalidMemberDataError("customer_id: får inte vara tomt.")
         self._customer_id = value.strip()
 
     @property
@@ -50,7 +50,7 @@ class ClubMember:
     @name.setter
     def name(self, value):
         if not isinstance(value, str) or value.strip() == "":
-            raise ValueError("namn kan inte vara tomt")
+            raise InvalidMemberDataError("name: får inte vara tomt.")
         self._name = value.strip()
 
     @property
@@ -59,32 +59,33 @@ class ClubMember:
 
     @visits_per_month.setter
     def visits_per_month(self, value):
-        if value <= 0:
-            raise ValueError("besök per månad kan inte vara negativt")
+        value = _to_int("visits_per_month", value)
+        if value < 0:
+            raise InvalidMemberDataError(f"visits_per_month: {value} är negativt.")
         self._visits_per_month = value
 
     @property
     def avg_basket(self):
         return self._avg_basket
+    
     @avg_basket.setter
     def avg_basket(self, value):
-        if value <= 0:
-            raise ValueError("genomsnittlig korg kan inte vara negativt")
+        value = _to_float("avg_basket", value)
+        if value < 0:
+            raise InvalidMemberDataError(f"avg_basket: {value} är negativt.")
         self._avg_basket = value
-
+        
     @property
     def points_balance(self):
         return self._points_balance
+
     @points_balance.setter
     def points_balance(self, value):
+        value = _to_int("points_balance", value)
         if value < 0:
-            raise ValueError("poängsaldo kan inte vara negativt")
+            raise InvalidMemberDataError(f"points_balance: {value} är negativt.")
         self._points_balance = value
 
-#city behövs inte,läs instruktionerna 
 
-def __str__(self):
-        return (f"{self.customer_id}: {self.name}, {self.visits_per_month} besök/mån, "
-                f"{self.points_balance} poäng, snittkorg {self.avg_basket:.2f} kr")
-
+    
 
