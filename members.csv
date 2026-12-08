@@ -1,5 +1,4 @@
 customer_id,name,city,visits_per_month,avg_basket,points_balance
-print()
 C001,Ingrid Wallin,Jönköping,14,185.50,1200
 C002,Mohammed Ali,Växjö,2,1340.00,860
 C003,Stina Bergman,Jönköping,1,210.00,15400
