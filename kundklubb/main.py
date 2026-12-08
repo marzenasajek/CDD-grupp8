@@ -1,4 +1,6 @@
+from campaign import Campaign
 from customer import ClubMember, InvalidMemberDataError
+from segments import EverydayShopper, BulkShopper, PointCollector, OtherMember
 
 ingrid = ClubMember("C001", "Ingrid Wallin", "Jönköping", 14, 185.50, 1200)
 mohammed = ClubMember("C002", "Mohammed Ali", "Växjö", 2, 1340.00, 860)
@@ -17,3 +19,18 @@ try:
     ClubMember("C005", "Test Testsson", "Malmö", -2, 200.0, 100)
 except InvalidMemberDataError as e:
     print("Fel:", e)
+
+# Test av kampanj och segment (steg 5 och 6)
+members = [ingrid, mohammed, stina]
+
+segments = [
+    EverydayShopper(),
+    BulkShopper (),
+    PointCollector(),
+    OtherMember(),
+]
+
+campaign = Campaign(segments, members)
+campaign.assign_all()
+counts = campaign.count_per_segment()
+print ("Antal per segment:", counts)
