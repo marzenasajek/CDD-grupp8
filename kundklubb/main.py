@@ -20,6 +20,7 @@ try:
 except InvalidMemberDataError as e:
     print("Fel:", e)
 
+<<<<<<< HEAD
 # Test av kampanj och segment (steg 5 och 6)
 members = [ingrid, mohammed, stina]
 
@@ -34,3 +35,14 @@ campaign = Campaign(segments, members)
 campaign.assign_all()
 counts = campaign.count_per_segment()
 print ("Antal per segment:", counts)
+=======
+# Test av steg 8: kampanjlistan
+from campaign import write_campaign_list
+
+vardag = [ingrid, ClubMember("C004", "Erik Lund", "Växjö", 8, 320.00, 400)]
+storhandlare = [mohammed]
+
+write_campaign_list(vardag, "kampanj_vardagshandlare.csv")
+write_campaign_list(storhandlare, "kampanj_storhandlare.csv")
+write_campaign_list(vardag, "mapp_som_inte_finns/kampanj.csv")
+>>>>>>> 5ee6e60a7e3ba064dc36ce737df42e96d046fc1a
