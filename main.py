@@ -1,19 +1,19 @@
-# import csv
-# from campaign import Campaign, write_campaign_list
-# from customer import ClubMember, InvalidMemberDataError
-# from segments import EverydayShopper, BulkShopper, PointCollector, OtherMember
+import csv
+from campaign import Campaign, write_campaign_list
+from customer import ClubMember, InvalidMemberDataError
+from segments import EverydayShopper, BulkShopper, PointCollector, OtherMember
 
 
-# def load_members(filename):
-#     required_columns = [
-#         "customer_id",
-#         "name",
-#         "city",
-#         "visits_per_month",
-#         "avg_basket",
-#         "points_balance",
-#     ]
-#     members = []
+def load_members(filename):
+    required_columns = [
+        "customer_id",
+        "name",
+        "city",
+        "visits_per_month",
+        "avg_basket",
+        "points_balance",
+    ]
+    members = []
 
 #     try:
 #         with open(filename, newline="", encoding="utf-8-sig") as file:
@@ -81,12 +81,17 @@
 #     print(f"Kunde inte läsa in medlemmar: {error}")
 #     raise SystemExit(1)
 
-# segments = [
-#     EverydayShopper(),
-#     BulkShopper (),
-#     PointCollector(),
-#     OtherMember(),
-# ]
+# Läs in medlemmarna
+members = load_members("members.csv")
+
+# Skapa segmenten i rätt ordning
+segments = [
+    EverydayShopper(),
+    BulkShopper(),
+    PointCollector(),
+    OtherMember()
+]
+
 
 # campaign = Campaign(segments, members)
 # campaign.assign_all()
@@ -101,31 +106,3 @@
 # write_campaign_list(storhandlare, "kampanj_storhandlare.csv")
 # write_campaign_list(vardag, "mapp_som_inte_finns/kampanj.csv")
 
-
-
-# testa segmentering
-from customer import ClubMember
-from segments import EverydayShopper, BulkShopper, PointCollector, OtherMember
-member1 = ClubMember("C001", "Ingrid", "Jönköping", 14, 185.50, 1200)
-
-member2 = ClubMember("C002", "Mohammed", "Växjö", 2, 1340, 860)
-
-member3 = ClubMember("C003", "Stina", "Jönköping", 1, 210, 15400)
-
-member4 = ClubMember("C004", "Erik", "Malmö", 2, 210, 1200)
-
-everyday = EverydayShopper("Everyday Shopper")
-bulk = BulkShopper("Bulk Shopper")
-points = PointCollector("Point Collector")
-other = OtherMember("Other Member")
-
-members = [member1, member2, member3, member4]
-
-segments = [everyday, bulk, points, other]
-
-for member in members:
-    print(f"\n{member.name}:")
-
-    for segment in segments:
-        if segment.matches(member):
-            print(f"  Matches: {segment.name}")
