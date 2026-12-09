@@ -31,17 +31,39 @@ class Campaign:
 
 #steg 8 Skriv kampanjlistan
 import csv
-from fileinput import filename
-from fileinput import filename
+
 
 def write_campaign_list(members, filename):
-    #pass använder vi när vi inte vill skriva någon kod än, men vill att programmet ska fungera
+    """Skriver en CSV-fil med medlemmar i kampanjen."""
     try:
         with open(filename, mode='w', newline='', encoding='utf-8') as file:
             writer = csv.writer(file)
             writer.writerow(['customer_id', 'name', 'city', 'visits_per_month'])
             for member in members:
-                writer.writerow([member.customer_id, member.name, member.city, member.visits_per_month,])
-        print(f"Kampanjlistan har skrivits till filen {filename}({len(members)} medlemmar).")
+                writer.writerow([member.customer_id, member.name, member.city, member.visits_per_month])
+        print(f"Kampanjlistan har skrivits till filen {filename} ({len(members)} medlemmar).")
     except OSError as e:
         print(f"Kunde inte skriva filen {filename}: {e}")
+
+if __name__ == "__main__":
+    # enkel test som testar detta file 
+    class TestMember:
+        def __init__(self, customer_id, name, city, visits_per_month):
+            self.customer_id = customer_id
+            self.name = name
+            self.city = city
+            self.visits_per_month = visits_per_month
+
+    test_members = [
+        TestMember("M001", "Anna Holm", "Malmö", 8),
+        TestMember("M002", "Erik Lind", "Lund", 3),
+        TestMember("M003", "Sara Nilsson", "Göteborg", 12),
+    ]
+ # test av att skriva till en mapp som finns och inte finns
+    """ två alternativ 
+    print("--- Test 1: normal save ---")
+    write_campaign_list(test_members, "test_campaign.csv")
+
+    print("--- Test 2: save fails (folder does not exist) ---")
+    write_campaign_list(test_members, "no_such_folder/test_campaign.csv")
+ """
