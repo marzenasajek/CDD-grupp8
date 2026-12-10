@@ -69,4 +69,4 @@ class TestWriteCampaignList(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
-# klistra i terminal (python -m unittest -v test_campaign.py) ( om man vill se i terminal namnet pa testerna)
+# TEST klistra i terminal (python -m unittest -v test_campaign.py) ( om man vill se i terminal namnet pa testerna)
