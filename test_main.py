@@ -1,16 +1,58 @@
-#steg 2
-from campaign import write_campaign_list
-# campaign = ... (skapas och fylls av koden från steg 6-7)
-test_files = {
-    "Vardagshandlare": "list_everyday.csv",
-    "Storhandlare": "list_bulk.csv",
-    "Poängsamlare": "list_points.csv",
-    "Övriga": "list_other.csv",
-}
-# Test 1: write a list for every segment
-for segment_name, filename in test_files.items():
-    members = campaign.members_in_segment(segment_name)
-    write_campaign_list(members, filename)
-# Test 2: the except block works (the folder does not exist)
-write_campaign_list([], "folder_that_does_not_exist/test.csv")
-# TEST klistra i terminal (python -m unittest -v test_main.py) ( om man vill se i terminal namnet pa testerna)
+import csv
+import os
+import tempfile
+import unittest
+
+from campaign import Campaign, write_campaign_list
+from customer import ClubMember
+from segments import EverydayShopper, BulkShopper, PointCollector, OtherMember
+
+
+class TestMainCampaign(unittest.TestCase):
+    def setUp(self):
+        self.everyday = EverydayShopper()
+        self.bulk = BulkShopper()
+        self.points = PointCollector()
+        self.other = OtherMember()
+        self.segments = [self.everyday, self.bulk, self.points, self.other]
+
+        self.ingrid = ClubMember("C001", "Ingrid Wallin", "Jönköping", 14, 185.50, 1200)
+        self.mohammed = ClubMember("C002", "Mohammed Ali", "Växjö", 2, 1340.00, 860)
+        self.stina = ClubMember("C003", "Stina Bergman", "Jönköping", 1, 210.00, 15400)
+        self.erik = ClubMember("C004", "Erik Lund", "Växjö", 3, 250.00, 400)
+
+        self.members = [self.ingrid, self.mohammed, self.stina, self.erik]
+        self.campaign = Campaign(self.segments, self.members)
+        self.campaign.assign_all()
+
+    def test_write_list_for_every_segment(self):
+        test_files = {
+            self.everyday: ("list_everyday.csv", ["C001"]),
+            self.bulk: ("list_bulk.csv", ["C002"]),
+            self.points: ("list_points.csv", ["C003"]),
+            self.other: ("list_other.csv", ["C004"]),
+        }
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for segment, (filename, expected_ids) in test_files.items():
+                filepath = os.path.join(tmpdir, filename)
+                seg_members = self.campaign.get_members_in_segment(segment)
+                write_campaign_list(seg_members, filepath)
+
+                self.assertTrue(os.path.exists(filepath))
+                with open(filepath, newline="", encoding="utf-8") as f:
+                    rows = list(csv.reader(f))
+
+                self.assertEqual(rows[0], ["customer_id", "name", "city", "visits_per_month"])
+                written_ids = [row[0] for row in rows[1:]]
+                self.assertEqual(written_ids, expected_ids)
+
+    def test_write_campaign_list_missing_folder_does_not_crash(self):
+        # Ska fånga OSError internt utan att kasta vidare undantag
+        write_campaign_list([], "folder_that_does_not_exist/test.csv")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+# test: python3 -m unittest -v test_main.py
