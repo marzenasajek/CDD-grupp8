@@ -1,3 +1,11 @@
+# matches(self, member) säger till att varje segment behöver kunna kontrollera 
+# om en medlem uppfyller just dess kriterier.
+# Till exempel:
+# - EverydayShopper kontrollerar antal butiksbesök.
+# - BulkShopper kontrollerar genomsnittligt köpbelopp.
+# - PointCollector kontrollerar poängsaldo.
+# - OtherMember fångar upp alla som inte passar i de andra segmenten.
+
 class Segment:
     def __init__(self, name, description):
         self.name = name
@@ -55,3 +63,6 @@ class OtherMember(Segment):
 
     def matches(self, customer):
         return True
+
+
+    
