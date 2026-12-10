@@ -81,6 +81,10 @@ except (FileNotFoundError, ValueError, OSError) as error:
     print(f"Kunde inte läsa in medlemmar: {error}")
     raise SystemExit(1)
 
+print(f"Inlästa medlemmar ({len(members)}):")
+for member in members:
+    print(member)
+
 segments = [
     EverydayShopper(),
     BulkShopper (),
