@@ -60,10 +60,18 @@ if __name__ == "__main__":
         TestMember("M003", "Sara Nilsson", "Göteborg", 12),
     ]
  # test av att skriva till en mapp som finns och inte finns
+<<<<<<< HEAD
 # två alternativ 
 print("--- Test 1: normal save ---")
 write_campaign_list(test_members, "test_campaign.csv")
 
 # print("--- Test 2: save fails (folder does not exist) ---")
+=======
+    # två alternativ 
+#print("--- Test 1: normal save ---")
+#write_campaign_list(test_members, "test_campaign.csv")
+
+#print("--- Test 2: save fails (folder does not exist) ---")
+>>>>>>> 24cc7c9e59f21056e44db9fa25de5859b731ef12
 #write_campaign_list(test_members, "no_such_folder/test_campaign.csv")
  #"""
