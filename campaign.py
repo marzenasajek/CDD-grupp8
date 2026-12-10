@@ -1,3 +1,4 @@
+import csv
 class Campaign:
     def __init__(self, segments, members=None):
         self.segments = list(segments)
@@ -30,8 +31,6 @@ class Campaign:
         return {segment: len(self._by_segment[segment]) for segment in self.segments}
 
 #steg 8 Skriv kampanjlistan
-import csv
-
 
 def write_campaign_list(members, filename):
     """Skriver en CSV-fil med medlemmar i kampanjen."""
@@ -66,4 +65,3 @@ if __name__ == "__main__":
 
 #print("--- Test 2: save fails (folder does not exist) ---")
 #write_campaign_list(test_members, "no_such_folder/test_campaign.csv")
- #"""
