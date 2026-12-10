@@ -46,9 +46,7 @@ def load_members(filename):
                  except InvalidMemberDataError as error:
                      print(f"Rad {line_number}: {error}. Raden hoppas över.")
     except FileNotFoundError as error:
-         raise FileNotFoundError(
-                f"Filen '{filename}' kunde inte hittas."
-         ) from error
+         raise FileNotFoundError(f"Filen '{filename}' kunde inte hittas.") from error
     except OSError as error:
          raise OSError(f"Kunde inte läsa filen '{filename}': {error}") from error
     return members
