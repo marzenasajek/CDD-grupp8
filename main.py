@@ -5,17 +5,16 @@ from segments import EverydayShopper, BulkShopper, PointCollector, OtherMember
 
 
 def load_members(filename):
-     required_columns = [
-         "customer_id",
-         "name",
-         "city",
-         "visits_per_month",
-         "avg_basket",
-         "points_balance",
-     ]
-     members = []
-
-     try:
+    required_columns = [
+        "customer_id",
+        "name",
+        "city",
+        "visits_per_month",
+        "avg_basket",
+        "points_balance",
+    ]
+    members = []
+    try:
          with open(filename, newline="", encoding="utf-8-sig") as file:
              reader = csv.DictReader(file)
 
@@ -46,14 +45,13 @@ def load_members(filename):
                      )
                  except InvalidMemberDataError as error:
                      print(f"Rad {line_number}: {error}. Raden hoppas över.")
-     except FileNotFoundError as error:
+    except FileNotFoundError as error:
          raise FileNotFoundError(
-             f"Filen '{filename}' kunde inte hittas."
+                f"Filen '{filename}' kunde inte hittas."
          ) from error
-     except OSError as error:
+    except OSError as error:
          raise OSError(f"Kunde inte läsa filen '{filename}': {error}") from error
-
-     return members
+    return members
 
 
 ingrid = ClubMember("C001", "Ingrid Wallin", "Jönköping", 14, 185.50, 1200)
@@ -81,12 +79,17 @@ except (FileNotFoundError, ValueError, OSError) as error:
      print(f"Kunde inte läsa in medlemmar: {error}")
      raise SystemExit(1)
 
+# Läs in medlemmarna
+members = load_members("members.csv")
+
+# Skapa segmenten i rätt ordning
 segments = [
-     EverydayShopper(),
-     BulkShopper (),
-     PointCollector(),
-     OtherMember(),
- ]
+    EverydayShopper(),
+    BulkShopper(),
+    PointCollector(),
+    OtherMember()
+]
+
 
 campaign = Campaign(segments, members)
 campaign.assign_all()
@@ -101,31 +104,3 @@ write_campaign_list(vardag, "kampanj_vardagshandlare.csv")
 write_campaign_list(storhandlare, "kampanj_storhandlare.csv")
 write_campaign_list(vardag, "mapp_som_inte_finns/kampanj.csv")
 
-
-
-# testa segmentering
-from customer import ClubMember
-from segments import EverydayShopper, BulkShopper, PointCollector, OtherMember
-member1 = ClubMember("C001", "Ingrid", "Jönköping", 14, 185.50, 1200)
-
-member2 = ClubMember("C002", "Mohammed", "Växjö", 2, 1340, 860)
-
-member3 = ClubMember("C003", "Stina", "Jönköping", 1, 210, 15400)
-
-member4 = ClubMember("C004", "Erik", "Malmö", 2, 210, 1200)
-
-everyday = EverydayShopper("Everyday Shopper")
-bulk = BulkShopper("Bulk Shopper")
-points = PointCollector("Point Collector")
-other = OtherMember("Other Member")
-
-members = [member1, member2, member3, member4]
-
-segments = [everyday, bulk, points, other]
-
-for member in members:
-    print(f"\n{member.name}:")
-
-    for segment in segments:
-        if segment.matches(member):
-            print(f"  Matches: {segment.name}") 

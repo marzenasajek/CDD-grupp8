@@ -63,3 +63,6 @@ class OtherMember(Segment):
 
     def matches(self, customer):
         return True
+
+
+    
