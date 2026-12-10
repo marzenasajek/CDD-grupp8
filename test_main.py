@@ -5,6 +5,7 @@ import unittest
 
 from campaign import Campaign, write_campaign_list
 from customer import ClubMember
+from main import load_members
 from segments import EverydayShopper, BulkShopper, PointCollector, OtherMember
 
 
@@ -43,16 +44,28 @@ class TestMainCampaign(unittest.TestCase):
                 with open(filepath, newline="", encoding="utf-8") as f:
                     rows = list(csv.reader(f))
 
-                self.assertEqual(rows[0], ["customer_id", "name", "city", "visits_per_month"])
+                self.assertEqual(rows[0], ["customer_id", "name", "city", "points_balance"])
                 written_ids = [row[0] for row in rows[1:]]
                 self.assertEqual(written_ids, expected_ids)
 
     def test_write_campaign_list_missing_folder_does_not_crash(self):
-        # Ska fånga OSError internt utan att kasta vidare undantag
         write_campaign_list([], "folder_that_does_not_exist/test.csv")
+
+    def test_load_members_and_segment_counts_from_csv(self):
+        members = load_members("members.csv")
+        self.assertEqual(len(members), 13)
+
+        campaign = Campaign(self.segments, members)
+        campaign.assign_all()
+        counts = campaign.count_per_segment()
+
+        self.assertEqual(counts[self.everyday], 4)
+        self.assertEqual(counts[self.bulk], 3)
+        self.assertEqual(counts[self.points], 3)
+        self.assertEqual(counts[self.other], 3)
 
 
 if __name__ == "__main__":
     unittest.main()
 
-# test: python3 -m unittest -v test_main.py
+    # skriv: python3 -m unittest -v test_main.py för att testa i terminalen.
