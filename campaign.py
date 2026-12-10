@@ -38,9 +38,9 @@ def write_campaign_list(members, filename):
     try:
         with open(filename, mode='w', newline='', encoding='utf-8') as file:
             writer = csv.writer(file)
-            writer.writerow(['customer_id', 'name', 'city', 'visits_per_month'])
+            writer.writerow(['customer_id', 'name', 'city', 'points_balance'])
             for member in members:
-                writer.writerow([member.customer_id, member.name, member.city, member.visits_per_month])
+                writer.writerow([member.customer_id, member.name, member.city, member.points_balance])
         print(f"Kampanjlistan har skrivits till filen {filename} ({len(members)} medlemmar).")
     except OSError as e:
         print(f"Kunde inte skriva filen {filename}: {e}")
@@ -48,11 +48,11 @@ def write_campaign_list(members, filename):
 if __name__ == "__main__":
     # enkel test som testar detta file 
     class TestMember:
-        def __init__(self, customer_id, name, city, visits_per_month):
+        def __init__(self, customer_id, name, city, points_balance):
             self.customer_id = customer_id
             self.name = name
             self.city = city
-            self.visits_per_month = visits_per_month
+            self.points_balance = points_balance
 
     test_members = [
         TestMember("M001", "Anna Holm", "Malmö", 8),
