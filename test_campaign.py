@@ -36,7 +36,7 @@ class TestWriteCampaignList(unittest.TestCase):
     def test_header_row(self):
         write_campaign_list(self.members, self.filename)
         rows = self.read_rows()
-        self.assertEqual(rows[0], ["customer_id", "name", "city", "visits_per_month"])
+        self.assertEqual(rows[0], ["customer_id", "name", "city", "points_balance"])
 
     def test_one_row_per_member(self):
         write_campaign_list(self.members, self.filename)
@@ -50,7 +50,7 @@ class TestWriteCampaignList(unittest.TestCase):
         self.assertEqual(rows[1][0], first.customer_id)
         self.assertEqual(rows[1][1], first.name)
         self.assertEqual(rows[1][2], "Jönköping")             # å, ä, ö are correct
-        self.assertEqual(rows[1][3], str(first.visits_per_month))
+        self.assertEqual(rows[1][3], str(first.points_balance))
 
     def test_empty_list_gives_only_header(self):
         write_campaign_list([], self.filename)
