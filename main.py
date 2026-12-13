@@ -4,7 +4,7 @@ from customer import ClubMember, InvalidMemberDataError
 from segments import EverydayShopper, BulkShopper, PointCollector, OtherMember
 
 
-def load_members(filename):
+def load_members_and_rows(filename):
     required_columns = [
         "customer_id",
         "name",
@@ -14,6 +14,7 @@ def load_members(filename):
         "points_balance",
     ]
     members = []
+    rows = []
     try:
         with open(filename, newline="", encoding="utf-8-sig") as file:
             reader = csv.DictReader(file)
@@ -32,6 +33,7 @@ def load_members(filename):
                 )
 
             for line_number, row in enumerate(reader, start=2):
+                rows.append(row)
                 try:
                     members.append(
                         ClubMember(
@@ -51,6 +53,11 @@ def load_members(filename):
         ) from error
     except OSError as error:
         raise OSError(f"Kunde inte läsa filen '{filename}': {error}") from error
+    return members, rows
+
+
+def load_members(filename):
+    members, _ = load_members_and_rows(filename)
     return members
 
 
@@ -114,9 +121,25 @@ def main():
         if choice == "1":
             filename = input("Filnamn (tryck Enter för 'members.csv'): ").strip() or "members.csv"
             try:
-                members = load_members(filename)
+                members, rows = load_members_and_rows(filename)
                 campaign.assign_all(members)
                 print(f"Inlästa och sorterade medlemmar ({len(members)} st).")
+                columns = [
+                    "customer_id",
+                    "name",
+                    "city",
+                    "visits_per_month",
+                    "avg_basket",
+                    "points_balance",
+                ]
+                invalid_count = len(rows) - len(members)
+                print(
+                    f"\nAlla rader från CSV-filen ({len(rows)} st: "
+                    f"{len(members)} giltiga, {invalid_count} ogiltiga):"
+                )
+                print(" | ".join(columns))
+                for row in rows:
+                    print(" | ".join(row.get(column, "") or "" for column in columns))
             except (FileNotFoundError, ValueError, OSError) as error:
                 print(f"Kunde inte läsa in medlemmar: {error}")
 

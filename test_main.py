@@ -5,7 +5,7 @@ import unittest
 
 from campaign import Campaign, write_campaign_list
 from customer import ClubMember
-from main import load_members
+from main import load_members, load_members_and_rows
 from segments import EverydayShopper, BulkShopper, PointCollector, OtherMember
 
 
@@ -63,6 +63,14 @@ class TestMainCampaign(unittest.TestCase):
         self.assertEqual(counts[self.bulk], 3)
         self.assertEqual(counts[self.points], 3)
         self.assertEqual(counts[self.other], 3)
+
+    def test_load_members_and_rows_includes_invalid_csv_rows(self):
+        members, rows = load_members_and_rows("members.csv")
+
+        self.assertEqual(len(members), 13)
+        self.assertEqual(len(rows), 19)
+        self.assertEqual(rows[13]["name"], "")
+        self.assertEqual(rows[-1]["avg_basket"], "abc")
 
 
 if __name__ == "__main__":
