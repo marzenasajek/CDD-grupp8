@@ -45,10 +45,10 @@ class TestWriteCampaignList(unittest.TestCase):
 
     def test_member_data_is_correct(self): #används för att testa om data för varje medlem är korrekt i CSV-filen
         write_campaign_list(self.members, self.filename)
-        rows = self.read_rows()
+        rows = self.read_rows()   #åtgärd att läsa kroden
         first = self.members[0]
         self.assertEqual(rows[1][0], first.customer_id)
-        self.assertEqual(rows[1][1], first.name)
+        self.assertEqual(rows[1][1], first.name)                #att kontrollerar likhet ,ab lika varanda
         self.assertEqual(rows[1][2], "Jönköping")             # å, ä, ö are correct
         self.assertEqual(rows[1][3], str(first.points_balance))
 
@@ -60,7 +60,7 @@ class TestWriteCampaignList(unittest.TestCase):
     def test_invalid_folder_does_not_crash(self): #används för att testa om ett ogiltigt mappnamn inte kraschar programmet
         bad_filename = "folder_that_does_not_exist/campaign.csv" # ange ett ogiltigt mappnamn
         output = io.StringIO() # skapar en sträng som kan användas för att fånga utskrifter
-        with redirect_stdout(output):            # catches what print() writes #
+        with redirect_stdout(output):            # det skriver print() i terminal 
             write_campaign_list(self.members, bad_filename) 
         self.assertIn("Kunde inte skriva filen", output.getvalue())
         self.assertFalse(os.path.exists(bad_filename))
