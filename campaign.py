@@ -32,19 +32,19 @@ class Campaign:
         return {segment: len(self._by_segment[segment]) for segment in self.segments}
 
 # steg 8 Skriv kampanjlistan
-def write_campaign_list(members, filename): # tar en lista med medlemmar och ett filnamn som argument
+def write_campaign_list(members, filename): 
     """Skriver en CSV-fil med medlemmar i kampanjen."""
     try:
         with open(filename, mode='w', newline='', encoding='utf-8') as file:
             writer = csv.writer(file)
             writer.writerow(['customer_id', 'name', 'city', 'points_balance'])
-            for member in members: #används för att skriva varje medlem som en rad i CSV-filen
+            for member in members: 
                 writer.writerow([member.customer_id, member.name, member.city, member.points_balance])
         print(f"Kampanjlistan har skrivits till filen {filename} ({len(members)} medlemmar).")
     except OSError as e:
         print(f"Kunde inte skriva filen {filename}: {e}")
-if __name__ == "__main__": # om den h'r python filen körs direkt,kör koden nedenför
-    # enkel test som testar detta file 
+if __name__ == "__main__": 
+    
     class TestMember:
         def __init__(self, customer_id, name, city, points_balance):
             self.customer_id = customer_id
@@ -57,11 +57,11 @@ if __name__ == "__main__": # om den h'r python filen körs direkt,kör koden ned
         TestMember("M002", "Erik Lind", "Lund", 3),
         TestMember("M003", "Sara Nilsson", "Göteborg", 12),
     ]
- # test av att skriva till en mapp som finns och inte finns
+
     print("--- Test 1: normal save ---")
     write_campaign_list(test_members, "test_campaign.csv")
 
     print("--- Test 2: save fails (folder does not exist) ---")
     write_campaign_list(test_members, "no_such_folder/test_campaign.csv")
 
-    #python campaign.py
+   

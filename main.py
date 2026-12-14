@@ -99,7 +99,7 @@ def choose_segment(segments):
 def main():
     run_initial_tests()
 
-    # Skapa segmenten i rätt prioritetsordning
+   
     segments = [
         EverydayShopper(),
         BulkShopper(),

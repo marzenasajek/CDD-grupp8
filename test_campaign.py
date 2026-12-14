@@ -57,16 +57,16 @@ class TestWriteCampaignList(unittest.TestCase):
         rows = self.read_rows()
         self.assertEqual(len(rows), 1)
 
-    def test_invalid_folder_does_not_crash(self): #används för att testa om ett ogiltigt mappnamn inte kraschar programmet
-        bad_filename = "folder_that_does_not_exist/campaign.csv" # ange ett ogiltigt mappnamn
-        output = io.StringIO() # skapar en sträng som kan användas för att fånga utskrifter
-        with redirect_stdout(output):            # det skriver print() i terminal 
+    def test_invalid_folder_does_not_crash(self): 
+        bad_filename = "folder_that_does_not_exist/campaign.csv" 
+        output = io.StringIO() 
+        with redirect_stdout(output):
             write_campaign_list(self.members, bad_filename) 
         self.assertIn("Kunde inte skriva filen", output.getvalue())
         self.assertFalse(os.path.exists(bad_filename))
 
 
-if __name__ == "__main__": #används för att köra testerna om filen körs direkt
-    unittest.main() #används för att köra alla tester i filen
+if __name__ == "__main__": 
+    unittest.main() 
 
 # TEST klistra i terminal python -m unittest -v test_campaign.py
